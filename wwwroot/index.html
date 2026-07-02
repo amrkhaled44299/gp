@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ParkIQ — Smart Parking System</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <!-- Custom CSS -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ============================================================
+       NAVBAR
+  ============================================================ -->
+  <nav class="navbar navbar-expand-lg fixed-top navbar-dark pk-navbar">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="#home">
+        <span class="pk-brand-icon"><i class="bi bi-p-square-fill"></i></span>
+        <span class="pk-brand-name">Park<span class="accent">IQ</span></span>
+      </a>
+
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-1">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#dashboard">Dashboard</a></li>
+          <li class="nav-item"><a class="nav-link" href="#slots">Slots</a></li>
+          <li class="nav-item"><a class="nav-link" href="#booking">Book</a></li>
+          <li class="nav-item"><a class="nav-link" href="#payment">Payment</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          <li class="nav-item ms-lg-2" id="authLoggedOut">
+            <button type="button" class="btn pk-btn-ghost btn-sm px-3 me-1" data-bs-toggle="modal" data-bs-target="#loginModal">Login</button>
+            <button type="button" class="btn pk-btn-primary btn-sm px-3" data-bs-toggle="modal" data-bs-target="#registerModal">Register</button>
+          </li>
+          <li class="nav-item ms-lg-2 d-none" id="authLoggedIn">
+            <div class="dropdown">
+              <button class="btn pk-btn-ghost btn-sm dropdown-toggle" type="button" data-bs-toggle="dropdown">
+                <i class="bi bi-person-circle me-1"></i><span id="userDisplayName">User</span>
+              </button>
+              <ul class="dropdown-menu dropdown-menu-dark dropdown-menu-end">
+                <li><span class="dropdown-item-text text-muted small">Wallet: <span id="walletBalance">$0.00</span></span></li>
+                <li><hr class="dropdown-divider"></li>
+                <li><button class="dropdown-item" type="button" id="logoutBtn">Logout</button></li>
+              </ul>
+            </div>
+          </li>
+          <li class="nav-item ms-lg-2">
+            <a href="#booking" class="btn pk-btn-primary btn-sm px-4">Reserve Now</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============================================================
+       HERO / LANDING SECTION
+  ============================================================ -->
+  <section id="home" class="pk-hero d-flex align-items-center">
+    <!-- Decorative grid overlay -->
+    <div class="pk-grid-overlay"></div>
+    <!-- Glowing orbs -->
+    <div class="pk-orb pk-orb-1"></div>
+    <div class="pk-orb pk-orb-2"></div>
+
+    <div class="container position-relative">
+      <div class="row align-items-center gy-5">
+
+        <!-- Left: Text content -->
+        <div class="col-lg-6">
+          <span class="pk-badge mb-3 d-inline-block">
+            <i class="bi bi-lightning-charge-fill me-1"></i> Smart City Solution
+          </span>
+          <h1 class="pk-hero-title">
+            Park Smarter.<br>
+            <span class="pk-gradient-text">Drive Better.</span>
+          </h1>
+          <p class="pk-hero-sub mt-3 mb-4">
+            ParkIQ delivers real-time parking intelligence — find, reserve, and pay for parking in seconds. No more circling. No more stress.
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#booking" class="btn pk-btn-primary px-5 py-3">
+              <i class="bi bi-calendar-check me-2"></i>Reserve a Spot
+            </a>
+            <a href="#dashboard" class="btn pk-btn-ghost px-5 py-3">
+              <i class="bi bi-grid-3x3-gap me-2"></i>View Dashboard
+            </a>
+          </div>
+
+          <!-- Quick stats -->
+          <div class="row g-3 mt-4">
+            <div class="col-4">
+              <div class="pk-mini-stat">
+                <span class="pk-mini-num">500+</span>
+                <span class="pk-mini-label">Total Slots</span>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="pk-mini-stat">
+                <span class="pk-mini-num">98%</span>
+                <span class="pk-mini-label">Uptime</span>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="pk-mini-stat">
+                <span class="pk-mini-num">24/7</span>
+                <span class="pk-mini-label">Support</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Parking illustration using Bootstrap icons + cards -->
+        <div class="col-lg-6 d-flex justify-content-center">
+          <div class="pk-hero-visual">
+            <!-- Parking structure illustration -->
+            <div class="pk-structure">
+              <div class="pk-structure-label">LEVEL B1</div>
+              <div class="pk-structure-grid">
+                <div class="pk-s-slot available"><i class="bi bi-car-front-fill"></i><span>A1</span></div>
+                <div class="pk-s-slot occupied"><i class="bi bi-car-front-fill"></i><span>A2</span></div>
+                <div class="pk-s-slot available"><i class="bi bi-car-front-fill"></i><span>A3</span></div>
+                <div class="pk-s-slot reserved"><i class="bi bi-car-front-fill"></i><span>A4</span></div>
+                <div class="pk-s-slot occupied"><i class="bi bi-car-front-fill"></i><span>B1</span></div>
+                <div class="pk-s-slot available"><i class="bi bi-car-front-fill"></i><span>B2</span></div>
+                <div class="pk-s-slot available"><i class="bi bi-car-front-fill"></i><span>B3</span></div>
+                <div class="pk-s-slot occupied"><i class="bi bi-car-front-fill"></i><span>B4</span></div>
+                <div class="pk-s-slot reserved"><i class="bi bi-car-front-fill"></i><span>C1</span></div>
+                <div class="pk-s-slot available"><i class="bi bi-car-front-fill"></i><span>C2</span></div>
+                <div class="pk-s-slot occupied"><i class="bi bi-car-front-fill"></i><span>C3</span></div>
+                <div class="pk-s-slot available"><i class="bi bi-car-front-fill"></i><span>C4</span></div>
+              </div>
+              <!-- Legend -->
+              <div class="pk-structure-legend">
+                <span class="pk-leg available">Available</span>
+                <span class="pk-leg occupied">Occupied</span>
+                <span class="pk-leg reserved">Reserved</span>
+              </div>
+            </div>
+
+            <!-- Floating info chip -->
+            <div class="pk-float-chip pk-float-chip-1">
+              <i class="bi bi-check-circle-fill text-success me-2"></i>
+              <span>12 slots open</span>
+            </div>
+            <div class="pk-float-chip pk-float-chip-2">
+              <i class="bi bi-clock-fill text-warning me-2"></i>
+              <span>Avg wait: 2 min</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       DASHBOARD SECTION
+  ============================================================ -->
+  <section id="dashboard" class="py-6 pk-section-dark">
+    <div class="container">
+
+      <!-- Section header -->
+      <div class="pk-section-header text-center mb-5">
+        <span class="pk-badge mb-2"><i class="bi bi-speedometer2 me-1"></i>Live Dashboard</span>
+        <h2 class="pk-section-title">Parking <span class="pk-gradient-text">Overview</span></h2>
+        <p class="pk-section-sub">Real-time data updated every 30 seconds</p>
+      </div>
+
+      <!-- Stat cards row -->
+      <div class="row g-4 mb-5">
+        <!-- Total Slots -->
+        <div class="col-6 col-lg-3">
+          <div class="pk-stat-card pk-stat-total">
+            <div class="pk-stat-icon"><i class="bi bi-layers-fill"></i></div>
+            <div class="pk-stat-body">
+              <div class="pk-stat-num" id="stat-total">-</div>
+              <div class="pk-stat-label">Total Slots</div>
+            </div>
+            <div class="pk-stat-trend up"><i class="bi bi-arrow-up-right"></i> 5%</div>
+          </div>
+        </div>
+
+        <!-- Available -->
+        <div class="col-6 col-lg-3">
+          <div class="pk-stat-card pk-stat-available">
+            <div class="pk-stat-icon"><i class="bi bi-check-circle-fill"></i></div>
+            <div class="pk-stat-body">
+              <div class="pk-stat-num" id="stat-available">-</div>
+              <div class="pk-stat-label">Available</div>
+            </div>
+            <div class="pk-stat-trend up"><i class="bi bi-arrow-up-right"></i> 12%</div>
+          </div>
+        </div>
+
+        <!-- Occupied -->
+        <div class="col-6 col-lg-3">
+          <div class="pk-stat-card pk-stat-occupied">
+            <div class="pk-stat-icon"><i class="bi bi-car-front-fill"></i></div>
+            <div class="pk-stat-body">
+              <div class="pk-stat-num" id="stat-occupied">-</div>
+              <div class="pk-stat-label">Occupied</div>
+            </div>
+            <div class="pk-stat-trend down"><i class="bi bi-arrow-down-right"></i> 3%</div>
+          </div>
+        </div>
+
+        <!-- Reserved -->
+        <div class="col-6 col-lg-3">
+          <div class="pk-stat-card pk-stat-reserved">
+            <div class="pk-stat-icon"><i class="bi bi-bookmark-fill"></i></div>
+            <div class="pk-stat-body">
+              <div class="pk-stat-num" id="stat-reserved">-</div>
+              <div class="pk-stat-label">Reserved</div>
+            </div>
+            <div class="pk-stat-trend up"><i class="bi bi-arrow-up-right"></i> 8%</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress bars -->
+      <div class="row g-4">
+        <div class="col-lg-8">
+          <div class="pk-card h-100">
+            <h6 class="pk-card-heading mb-4"><i class="bi bi-bar-chart-fill me-2 accent"></i>Occupancy Breakdown</h6>
+            <div class="mb-3">
+              <div class="d-flex justify-content-between mb-1">
+                <span class="pk-prog-label">Available</span>
+                <span class="pk-prog-pct accent-green" id="pct-available-text">-%</span>
+              </div>
+              <div class="progress pk-progress">
+                <div class="progress-bar pk-prog-available" id="pct-available-bar" style="width:0%"></div>
+              </div>
+            </div>
+            <div class="mb-3">
+              <div class="d-flex justify-content-between mb-1">
+                <span class="pk-prog-label">Occupied</span>
+                <span class="pk-prog-pct accent-red" id="pct-occupied-text">-%</span>
+              </div>
+              <div class="progress pk-progress">
+                <div class="progress-bar pk-prog-occupied" id="pct-occupied-bar" style="width:0%"></div>
+              </div>
+            </div>
+            <div class="mb-1">
+              <div class="d-flex justify-content-between mb-1">
+                <span class="pk-prog-label">Reserved</span>
+                <span class="pk-prog-pct accent-yellow" id="pct-reserved-text">-%</span>
+              </div>
+              <div class="progress pk-progress">
+                <div class="progress-bar pk-prog-reserved" id="pct-reserved-bar" style="width:0%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-4">
+          <div class="pk-card h-100">
+            <h6 class="pk-card-heading mb-4"><i class="bi bi-activity me-2 accent"></i>Today's Activity</h6>
+            <ul class="pk-activity-list">
+              <li class="pk-activity-item">
+                <span class="pk-act-dot available"></span>
+                <div>
+                  <div class="pk-act-text">Slot A12 freed up</div>
+                  <div class="pk-act-time">2 min ago</div>
+                </div>
+              </li>
+              <li class="pk-activity-item">
+                <span class="pk-act-dot reserved"></span>
+                <div>
+                  <div class="pk-act-text">B04 reserved by Ahmed</div>
+                  <div class="pk-act-time">8 min ago</div>
+                </div>
+              </li>
+              <li class="pk-activity-item">
+                <span class="pk-act-dot occupied"></span>
+                <div>
+                  <div class="pk-act-text">C07 now occupied</div>
+                  <div class="pk-act-time">15 min ago</div>
+                </div>
+              </li>
+              <li class="pk-activity-item">
+                <span class="pk-act-dot available"></span>
+                <div>
+                  <div class="pk-act-text">D15 freed up</div>
+                  <div class="pk-act-time">22 min ago</div>
+                </div>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PARKING SLOTS VIEW
+  ============================================================ -->
+  <section id="slots" class="py-6 pk-section-mid">
+    <div class="container">
+
+      <div class="pk-section-header text-center mb-5">
+        <span class="pk-badge mb-2"><i class="bi bi-grid-3x3-gap-fill me-1"></i>Floor Plan</span>
+        <h2 class="pk-section-title">Parking <span class="pk-gradient-text">Slots</span></h2>
+        <p class="pk-section-sub">Select a slot to check details or make a reservation</p>
+      </div>
+
+      <!-- Floor selector -->
+      <div class="d-flex justify-content-center gap-2 mb-4 flex-wrap">
+        <button class="btn pk-floor-btn active">Level B1</button>
+        <button class="btn pk-floor-btn">Level B2</button>
+        <button class="btn pk-floor-btn">Level 1</button>
+        <button class="btn pk-floor-btn">Level 2</button>
+        <button class="btn pk-floor-btn">Rooftop</button>
+      </div>
+
+      <!-- Legend -->
+      <div class="d-flex justify-content-center gap-4 mb-4 flex-wrap">
+        <span class="pk-legend-item"><span class="pk-legend-dot available"></span> Available (<span id="legend-available">-</span>)</span>
+        <span class="pk-legend-item"><span class="pk-legend-dot occupied"></span> Occupied (<span id="legend-occupied">-</span>)</span>
+        <span class="pk-legend-item"><span class="pk-legend-dot reserved"></span> Reserved (<span id="legend-reserved">-</span>)</span>
+      </div>
+
+      <!-- Slots grid -->
+      <div class="pk-card" id="slotsContainer">
+        <div class="text-center text-muted py-5">
+          <div class="spinner-border text-info" role="status">
+            <span class="visually-hidden">Loading...</span>
+          </div>
+          <div class="mt-3">Loading parking layout...</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       BOOKING SECTION
+  ============================================================ -->
+  <section id="booking" class="py-6 pk-section-dark">
+    <div class="container">
+
+      <div class="pk-section-header text-center mb-5">
+        <span class="pk-badge mb-2"><i class="bi bi-calendar-plus me-1"></i>Reservation</span>
+        <h2 class="pk-section-title">Book Your <span class="pk-gradient-text">Slot</span></h2>
+        <p class="pk-section-sub">Reserve in advance and skip the queue</p>
+      </div>
+
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="pk-card pk-booking-card">
+
+            <!-- Form header -->
+            <div class="pk-booking-header mb-4">
+              <div class="d-flex align-items-center gap-3">
+                <div class="pk-booking-icon"><i class="bi bi-car-front-fill"></i></div>
+                <div>
+                  <h5 class="mb-0">New Parking Reservation</h5>
+                  <small class="text-muted">Fill in the details below to confirm your spot</small>
+                </div>
+              </div>
+            </div>
+
+            <!-- Booking Form -->
+            <form id="bookingForm">
+              <div class="row g-4">
+
+                <!-- Full Name -->
+                <div class="col-md-6">
+                  <label class="pk-form-label"><i class="bi bi-person-fill me-1"></i>Full Name</label>
+                  <input type="text" name="fullName" class="form-control pk-input" placeholder="e.g. Ahmed Hassan" required />
+                </div>
+
+                <!-- Car Number -->
+                <div class="col-md-6">
+                  <label class="pk-form-label"><i class="bi bi-card-text me-1"></i>Car Plate Number</label>
+                  <input type="text" name="carPlate" class="form-control pk-input" placeholder="e.g. ABC-1234" required />
+                </div>
+
+                <!-- Car Type -->
+                <div class="col-md-6">
+                  <label class="pk-form-label"><i class="bi bi-truck me-1"></i>Vehicle Type</label>
+                  <select name="vehicleType" class="form-select pk-input" required>
+                    <option value="">Select type...</option>
+                    <option>Sedan</option>
+                    <option>SUV</option>
+                    <option>Motorcycle</option>
+                    <option>Truck</option>
+                    <option>Electric Vehicle</option>
+                  </select>
+                </div>
+
+                <!-- Parking Zone -->
+                <div class="col-md-6">
+                  <label class="pk-form-label"><i class="bi bi-geo-alt-fill me-1"></i>Parking Zone</label>
+                  <select name="parkingZone" class="form-select pk-input" required>
+                    <option value="">Select zone...</option>
+                    <option>Level B1 — Zone A</option>
+                    <option>Level B1 — Zone B</option>
+                    <option>Level B2 — Zone C</option>
+                    <option>Level 1 — Zone D</option>
+                    <option>Rooftop — Zone E</option>
+                  </select>
+                </div>
+
+                <!-- Date -->
+                <div class="col-md-6">
+                  <label class="pk-form-label"><i class="bi bi-calendar3 me-1"></i>Date</label>
+                  <input type="date" name="date" class="form-control pk-input" required />
+                </div>
+
+                <!-- Time -->
+                <div class="col-md-6">
+                  <label class="pk-form-label"><i class="bi bi-clock me-1"></i>Arrival Time</label>
+                  <input type="time" name="arrivalTime" class="form-control pk-input" required />
+                </div>
+
+                <!-- Duration -->
+                <div class="col-12">
+                  <label class="pk-form-label"><i class="bi bi-hourglass-split me-1"></i>Duration</label>
+                  <div class="d-flex gap-2 flex-wrap">
+                    <input type="radio" class="btn-check" name="duration" id="d1h" />
+                    <label class="btn pk-dur-btn" for="d1h">1 Hour</label>
+                    <input type="radio" class="btn-check" name="duration" id="d2h" checked />
+                    <label class="btn pk-dur-btn" for="d2h">2 Hours</label>
+                    <input type="radio" class="btn-check" name="duration" id="d4h" />
+                    <label class="btn pk-dur-btn" for="d4h">4 Hours</label>
+                    <input type="radio" class="btn-check" name="duration" id="dDay" />
+                    <label class="btn pk-dur-btn" for="dDay">Full Day</label>
+                  </div>
+                </div>
+
+                <!-- Special requests -->
+                <div class="col-12">
+                  <label class="pk-form-label"><i class="bi bi-chat-dots me-1"></i>Special Requests (optional)</label>
+                  <textarea name="specialRequests" class="form-control pk-input" rows="2" placeholder="e.g. EV charging, disabled access..."></textarea>
+                </div>
+
+                <!-- Submit -->
+                <div class="col-12">
+                  <button type="submit" class="btn pk-btn-primary w-100 py-3">
+                    <i class="bi bi-check-circle-fill me-2"></i>Confirm Reservation
+                  </button>
+                </div>
+
+              </div>
+            </form>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PAYMENT SECTION
+  ============================================================ -->
+  <section id="payment" class="py-6 pk-section-mid">
+    <div class="container">
+
+      <div class="pk-section-header text-center mb-5">
+        <span class="pk-badge mb-2"><i class="bi bi-credit-card me-1"></i>Checkout</span>
+        <h2 class="pk-section-title">Payment <span class="pk-gradient-text">Summary</span></h2>
+        <p class="pk-section-sub">Fast, secure, and flexible payment options</p>
+      </div>
+
+      <div class="row justify-content-center g-4">
+
+        <!-- Pricing card -->
+        <div class="col-lg-5">
+          <div class="pk-card pk-payment-card">
+            <div class="pk-payment-header">
+              <div class="d-flex justify-content-between align-items-center">
+                <span class="pk-receipt-label">Booking Receipt</span>
+                <span class="pk-receipt-id" id="receiptId">#PKQ-00000</span>
+              </div>
+            </div>
+
+            <div class="pk-payment-body">
+              <div class="pk-receipt-row">
+                <span>Parking Slot</span>
+                <span class="fw-semibold" id="receiptSlot">—</span>
+              </div>
+              <div class="pk-receipt-row">
+                <span>Duration</span>
+                <span class="fw-semibold" id="receiptDuration">—</span>
+              </div>
+              <div class="pk-receipt-row">
+                <span>Date &amp; Time</span>
+                <span class="fw-semibold" id="receiptDateTime">—</span>
+              </div>
+              <div class="pk-receipt-row">
+                <span>Vehicle</span>
+                <span class="fw-semibold" id="receiptVehicle">—</span>
+              </div>
+              <hr class="pk-divider" />
+              <div class="pk-receipt-row">
+                <span>Rate</span>
+                <span id="receiptRate">$2.50 / hour</span>
+              </div>
+              <div class="pk-receipt-row">
+                <span>Subtotal</span>
+                <span id="receiptSubtotal">$0.00</span>
+              </div>
+              <div class="pk-receipt-row">
+                <span>Service Fee</span>
+                <span id="receiptFee">$0.50</span>
+              </div>
+              <div class="pk-receipt-row pk-total-row">
+                <span>Total</span>
+                <span class="pk-total-amount" id="receiptTotal">$0.00</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Payment methods -->
+        <div class="col-lg-5">
+          <div class="pk-card h-100 d-flex flex-column">
+            <h6 class="pk-card-heading mb-4"><i class="bi bi-shield-check me-2 accent"></i>Secure Payment</h6>
+
+            <!-- Method buttons -->
+            <div class="d-grid gap-3 flex-grow-1">
+              <button type="button" class="btn pk-pay-btn pk-pay-card" data-pay-method="Card">
+                <i class="bi bi-credit-card-2-front-fill me-2"></i>
+                <div class="text-start">
+                  <div class="fw-semibold">Credit / Debit Card</div>
+                  <small class="opacity-75">Visa, Mastercard, AMEX</small>
+                </div>
+                <i class="bi bi-arrow-right ms-auto"></i>
+              </button>
+
+              <button type="button" class="btn pk-pay-btn pk-pay-apple" data-pay-method="ApplePay">
+                <i class="bi bi-apple me-2"></i>
+                <div class="text-start">
+                  <div class="fw-semibold">Apple Pay</div>
+                  <small class="opacity-75">Touch ID or Face ID</small>
+                </div>
+                <i class="bi bi-arrow-right ms-auto"></i>
+              </button>
+
+              <button type="button" class="btn pk-pay-btn pk-pay-wallet" data-pay-method="Wallet">
+                <i class="bi bi-wallet2 me-2"></i>
+                <div class="text-start">
+                  <div class="fw-semibold">ParkIQ Wallet</div>
+                  <small class="opacity-75">Use your account balance</small>
+                </div>
+                <i class="bi bi-arrow-right ms-auto"></i>
+              </button>
+
+              <button type="button" class="btn pk-pay-btn pk-pay-cash" data-pay-method="CashAtGate">
+                <i class="bi bi-cash-coin me-2"></i>
+                <div class="text-start">
+                  <div class="fw-semibold">Pay at Gate</div>
+                  <small class="opacity-75">Cash or card on arrival</small>
+                </div>
+                <i class="bi bi-arrow-right ms-auto"></i>
+              </button>
+            </div>
+
+            <!-- Security note -->
+            <div class="pk-security-note mt-4">
+              <i class="bi bi-lock-fill me-2"></i>
+              256-bit SSL encrypted · PCI DSS compliant
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CONTACT / FOOTER SECTION
+  ============================================================ -->
+  <footer id="contact" class="pk-footer">
+
+    <!-- Contact cards row -->
+    <div class="pk-footer-contact py-5">
+      <div class="container">
+        <div class="row g-4 text-center">
+          <div class="col-md-4">
+            <div class="pk-contact-card">
+              <div class="pk-contact-icon"><i class="bi bi-telephone-fill"></i></div>
+              <h6>Call Us</h6>
+              <p>+20 100 123 4567</p>
+              <small class="text-muted">Mon–Sun · 6AM–12AM</small>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="pk-contact-card">
+              <div class="pk-contact-icon"><i class="bi bi-envelope-fill"></i></div>
+              <h6>Email</h6>
+              <p>support@parkiq.io</p>
+              <small class="text-muted">Response within 2 hours</small>
+            </div>
+          </div>
+          <div class="col-md-4">
+            <div class="pk-contact-card">
+              <div class="pk-contact-icon"><i class="bi bi-geo-alt-fill"></i></div>
+              <h6>Location</h6>
+              <p>5th Settlement, Cairo</p>
+              <small class="text-muted">Egypt · Multiple branches</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main footer -->
+    <div class="pk-footer-main py-5">
+      <div class="container">
+        <div class="row g-5">
+
+          <!-- Brand column -->
+          <div class="col-lg-4">
+            <div class="pk-brand-footer mb-3">
+              <i class="bi bi-p-square-fill me-2"></i>Park<span class="accent">IQ</span>
+            </div>
+            <p class="pk-footer-desc">
+              A next-generation smart parking system designed to reduce congestion, save time, and simplify urban mobility.
+            </p>
+            <!-- Social icons -->
+            <div class="d-flex gap-3 mt-4">
+              <a href="#" class="pk-social-icon"><i class="bi bi-twitter-x"></i></a>
+              <a href="#" class="pk-social-icon"><i class="bi bi-instagram"></i></a>
+              <a href="#" class="pk-social-icon"><i class="bi bi-linkedin"></i></a>
+              <a href="#" class="pk-social-icon"><i class="bi bi-facebook"></i></a>
+              <a href="#" class="pk-social-icon"><i class="bi bi-github"></i></a>
+            </div>
+          </div>
+
+          <!-- Quick links -->
+          <div class="col-6 col-lg-2">
+            <h6 class="pk-footer-heading">Platform</h6>
+            <ul class="pk-footer-links">
+              <li><a href="#home">Home</a></li>
+              <li><a href="#dashboard">Dashboard</a></li>
+              <li><a href="#slots">Slots</a></li>
+              <li><a href="#booking">Book</a></li>
+              <li><a href="#payment">Payment</a></li>
+            </ul>
+          </div>
+
+          <!-- Company -->
+          <div class="col-6 col-lg-2">
+            <h6 class="pk-footer-heading">Company</h6>
+            <ul class="pk-footer-links">
+              <li><a href="#">About Us</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Press Kit</a></li>
+              <li><a href="#">Blog</a></li>
+              <li><a href="#">Partners</a></li>
+            </ul>
+          </div>
+
+          <!-- Legal -->
+          <div class="col-6 col-lg-2">
+            <h6 class="pk-footer-heading">Legal</h6>
+            <ul class="pk-footer-links">
+              <li><a href="#">Privacy Policy</a></li>
+              <li><a href="#">Terms of Use</a></li>
+              <li><a href="#">Cookie Policy</a></li>
+              <li><a href="#">GDPR</a></li>
+            </ul>
+          </div>
+
+          <!-- Download app -->
+          <div class="col-6 col-lg-2">
+            <h6 class="pk-footer-heading">Get the App</h6>
+            <div class="d-grid gap-2 mt-3">
+              <a href="#" class="btn pk-app-btn"><i class="bi bi-apple me-2"></i>App Store</a>
+              <a href="#" class="btn pk-app-btn"><i class="bi bi-google-play me-2"></i>Google Play</a>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer bottom bar -->
+    <div class="pk-footer-bottom">
+      <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+          <span>© 2026 ParkIQ Technologies. All rights reserved.</span>
+          <span class="pk-made-with">Made with <i class="bi bi-heart-fill text-danger mx-1"></i> for smarter cities</span>
+        </div>
+      </div>
+    </div>
+
+  </footer>
+
+  <!-- Login Modal -->
+  <div class="modal fade" id="loginModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content pk-card border-0">
+        <div class="modal-header border-0">
+          <h5 class="modal-title">Login to ParkIQ</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <form id="loginForm">
+          <div class="modal-body">
+            <label class="pk-form-label">Email</label>
+            <input type="email" name="email" class="form-control pk-input mb-3" required />
+            <label class="pk-form-label">Password</label>
+            <input type="password" name="password" class="form-control pk-input" minlength="6" required />
+          </div>
+          <div class="modal-footer border-0">
+            <button type="submit" class="btn pk-btn-primary w-100">Login</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Register Modal -->
+  <div class="modal fade" id="registerModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content pk-card border-0">
+        <div class="modal-header border-0">
+          <h5 class="modal-title">Create Account</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <form id="registerForm">
+          <div class="modal-body">
+            <label class="pk-form-label">Full Name</label>
+            <input type="text" name="fullName" class="form-control pk-input mb-3" required />
+            <label class="pk-form-label">Email</label>
+            <input type="email" name="email" class="form-control pk-input mb-3" required />
+            <label class="pk-form-label">Password</label>
+            <input type="password" name="password" class="form-control pk-input mb-3" minlength="6" required />
+            <label class="pk-form-label">Confirm Password</label>
+            <input type="password" name="confirmPassword" class="form-control pk-input" minlength="6" required />
+          </div>
+          <div class="modal-footer border-0">
+            <button type="submit" class="btn pk-btn-primary w-100">Register</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3">
+    <div id="pkToast" class="toast" role="alert">
+      <div class="toast-body"></div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+
+  <!-- Navbar scroll script -->
+  <script>
+    // Navbar scroll effect
+    window.addEventListener('scroll', () => {
+      const nav = document.querySelector('.pk-navbar');
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    });
+  </script>
+
+</body>
+</html>
